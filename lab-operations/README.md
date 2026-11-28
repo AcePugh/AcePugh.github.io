@@ -63,20 +63,23 @@ Open [http://localhost:3000](http://localhost:3000). Sign in with:
 
 | Role | Access |
 |------|--------|
-| Admin | People admin + full edit (CRUD in a later task) |
-| Editor | Create/edit records (CRUD later) |
-| Viewer | Read-only (CRUD later) |
+| Admin | People admin + full create/edit/delete on all records |
+| Editor | Create/edit/delete experiments, fields, flights, data collection |
+| Viewer | Read-only on all shared records |
 
 Role helpers: `requireAdmin`, `requireEditor`, `canView` in `src/lib/roles.ts`.
 
-## What’s in v1 scaffold
+## What’s included
 
 - Sign-in + session protection for `/app/*`
-- Authenticated shell: Dashboard, Experiments, Fields, Flights, Data Collection (placeholders), People (admin)
+- Authenticated shell: Dashboard, Experiments, Fields, Flights, Data Collection, People (admin)
+- Full CRUD for the four record types (viewer read-only; editor+ write)
+- Flights and data collection link to experiment and/or field
+- Dashboard: near-term flights + open data-collection tasks
 - Admin People API + UI: list, invite, set role, revoke
 - Prisma schema for users + the four record types
 
-## Deploy (later — not part of this scaffold PR)
+## Deploy (later — separate task)
 
 1. Create Neon + Resend accounts; set env vars on Vercel
 2. New Vercel project → Root Directory `lab-operations`
