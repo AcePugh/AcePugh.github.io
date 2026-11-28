@@ -9,15 +9,4 @@ design:
 
 sections:
   - block: ops-cards
-  - block: collection
-    id: interactive-maps
-    content:
-      title: Interactive Maps
-      text: Browse my collection of interactive maps.
-      filters:
-        folders:
-          - operations
-    design:
-      view: citation
-      columns: 1
 ---
