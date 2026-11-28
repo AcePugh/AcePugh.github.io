@@ -22,9 +22,18 @@ main:
   - name: Projects
     url: projects/
     weight: 30
-  - name: Maps
-    url: maps/
+  - name: Operations
+    identifier: operations
+    url: /operations/
     weight: 35
+  - name: Interactive Maps
+    parent: operations
+    url: /operations/#interactive-maps
+    weight: 36
+  - name: Field Operations
+    parent: operations
+    url: https://phenofield.onrender.com/
+    weight: 37
 #  - name: Teaching
 #    url: teaching/
 #    weight: 40

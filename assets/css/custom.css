@@ -793,6 +793,102 @@ ol.relative > li > span.absolute {
   border-bottom: 1px solid rgb(var(--acc-rgb) / 0.2);
 }
 
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1040px;
+  margin: 0 auto 2rem;
+  padding: 0 2rem;
+}
+
+.ops-card {
+  display: block;
+  border: 1px solid rgb(var(--acc-rgb) / 0.28);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem 1.25rem;
+  background: rgb(255 255 255 / 0.02);
+  text-decoration: none;
+  color: #e8f1ee;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ops-card:hover {
+  border-color: rgb(var(--acc-rgb) / 0.75);
+  box-shadow:
+    0 0 0 1px rgb(var(--acc-rgb) / 0.25),
+    0 0 24px rgb(var(--acc-rgb) / 0.16);
+  color: #e8f1ee;
+}
+
+.ops-kicker,
+.ops-card h2 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.ops-kicker {
+  color: rgb(var(--acc-rgb));
+  font-size: 0.78rem;
+  letter-spacing: -0.02em;
+}
+
+.ops-card h2 {
+  margin: 0.45rem 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #f4fbf8;
+}
+
+.ops-card p {
+  margin: 0;
+  color: #c5d2ce;
+  font-size: 0.98rem;
+}
+
+.nav-dropdown-link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: lowercase;
+  font-weight: 400;
+}
+
+:is(.dark .nav-dropdown-list) {
+  background: #0b0d10;
+  border: 1px solid rgb(var(--acc-rgb) / 0.28);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+:is(.dark .nav-dropdown-link) {
+  color: #d5e0dc;
+}
+
+:is(.dark .nav-dropdown-link:hover),
+:is(.dark .nav-dropdown-item:hover) {
+  color: rgb(var(--acc-rgb));
+  background: rgb(var(--acc-rgb) / 0.08);
+}
+
+@media (max-width: 1023px) {
+  .nav-dropdown-list {
+    display: block !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0;
+    padding: 0 0 0.4rem;
+    box-shadow: none;
+    background: transparent;
+    border: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .ops-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1.15rem;
+  }
+}
+
 .x-embed {
   display: flex;
   justify-content: center;
