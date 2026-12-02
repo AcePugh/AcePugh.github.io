@@ -151,6 +151,9 @@ skills:
       - name: Cooking
         description:
         icon: hero/home-modern
+      - name: Playing Guitar
+        description: ''
+        icon: hero/guitar
 
 # Awards.
 #  Add/remove as many awards below as you like.
