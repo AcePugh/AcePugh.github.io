@@ -13,6 +13,6 @@ tags:
 
 What drones and machine learning taught us about estimating sorghum yield.
 
-{{< xembed >}}
+{{< xembed />}}
 
 [Read the full article on X →](https://x.com/DrAcePugh/status/2121417492652331463)
