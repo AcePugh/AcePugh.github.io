@@ -792,6 +792,26 @@ ol.relative > li > span.absolute {
   border-bottom: 1px solid rgb(var(--acc-rgb) / 0.2);
 }
 
+/* Tag chips. Every primary step is the same accent, so the theme's
+   teal background and teal text collapse into solid unreadable blocks. */
+a.no-underline.bg-primary-100 {
+  background-color: rgb(var(--acc-rgb) / 0.1) !important;
+  color: rgb(var(--acc-rgb)) !important;
+  border: 1px solid rgb(var(--acc-rgb) / 0.45);
+}
+
+a.no-underline.bg-primary-100:hover {
+  background-color: rgb(var(--acc-rgb)) !important;
+  color: #0b0d10 !important;
+  border-color: rgb(var(--acc-rgb));
+}
+
+/* Count badges on /tags/ use the same collapsed primary scale. */
+.bg-primary-200.text-primary-800 {
+  background-color: rgb(var(--acc-rgb) / 0.12) !important;
+  color: rgb(var(--acc-rgb)) !important;
+}
+
 .ops-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
