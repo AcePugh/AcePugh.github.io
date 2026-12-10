@@ -402,7 +402,7 @@ h1, h2, h3, h4, h5, h6,
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 8px;
 }

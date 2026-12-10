@@ -74,7 +74,7 @@
   <aside class="neon-idcard">
     <div class="photo-frame">
       {{ if $avatar }}
-        {{ $avatar_image := $avatar.Fill "640x480 Center" }}
+        {{ $avatar_image := $avatar.Fill "640x640 Center" }}
         <img src="{{ $avatar_image.RelPermalink }}" width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}" alt="{{ $person_page.Title }}">
       {{ end }}
       <span class="bracket tl" aria-hidden="true"></span>
