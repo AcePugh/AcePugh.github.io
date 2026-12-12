@@ -16,10 +16,18 @@ async function findActiveInvite(email: string) {
   });
 }
 
+const sessionMaxAge = 60 * 60 * 24 * 30; // 30 days
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(prisma),
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: sessionMaxAge,
+  },
+  jwt: {
+    maxAge: sessionMaxAge,
+  },
   providers: [
     Resend({
       // Placeholder lets local/dev work without Resend; links go to the console.
@@ -118,24 +126,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return true;
     },
     async jwt({ token, user }) {
-      if (user?.email) {
-        const dbUser = await findActiveInvite(user.email);
+      const email = (user?.email || token.email || "").toString().toLowerCase();
+      if (!email) return token;
+
+      try {
+        const dbUser = await findActiveInvite(email);
         if (dbUser) {
           token.id = dbUser.id;
           token.role = dbUser.role;
           token.email = dbUser.email;
           token.name = dbUser.name;
+          return token;
         }
-      } else if (token.email) {
-        const dbUser = await findActiveInvite(String(token.email));
-        if (!dbUser) {
+
+        // Only clear role/id when the DB successfully says the user is gone/revoked.
+        // Do not clear on transient connection failures (caught below).
+        if (token.id || token.role) {
           token.id = undefined;
           token.role = undefined;
-        } else {
-          token.id = dbUser.id;
-          token.role = dbUser.role;
         }
+      } catch (error) {
+        // Keep existing token claims if Postgres is briefly unreachable.
+        console.error("jwt callback: user lookup failed; keeping session claims", error);
       }
+
       return token;
     },
     async session({ session, token }) {

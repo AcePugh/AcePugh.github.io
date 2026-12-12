@@ -8,8 +8,8 @@ This folder is separate from the Hugo site at the repo root. On Vercel, set **Ro
 
 - Next.js App Router + TypeScript
 - Auth.js (NextAuth v5) — email magic link + optional credentials
-- Postgres via Prisma (Neon free tier recommended)
-- Resend for magic-link email (free tier)
+- Postgres via Prisma (Neon recommended)
+- Resend for magic-link email
 
 ## Setup
 
@@ -28,24 +28,21 @@ cp .env.example .env
 
 | Variable | Required | Purpose |
 |----------|----------|---------|
-| `DATABASE_URL` | Yes (to run) | Postgres URL (Neon or local) |
-| `AUTH_SECRET` | Yes | `openssl rand -base64 32` |
-| `AUTH_URL` | Yes | `http://localhost:3000` locally; production app URL in deploy |
-| `ADMIN_EMAIL` | Yes (seed) | First admin email |
-| `DEV_ADMIN_PASSWORD` | Optional | Enables password sign-in for seeded admin (local/dev) |
-| `RESEND_API_KEY` | Optional locally | Magic-link email; without it, links print to the server console |
-| `EMAIL_FROM` | Optional | Verified Resend sender |
-
-Free tiers: [Neon](https://neon.tech) (Postgres), [Resend](https://resend.com) (email).
-
-You do **not** need live Neon/Resend credentials to review this PR. Schema and client generate without a DB. To run the app locally you will need a Postgres `DATABASE_URL`.
+| `DATABASE_URL` | Yes | Postgres URL (prefer Neon **pooled** host in production) |
+| `DIRECT_URL` | Optional | Neon direct (non-pooler) URL for `db push`; can match `DATABASE_URL` locally |
+| `AUTH_SECRET` | Yes | Stable secret (`openssl rand -base64 32`). Must not change between deploys |
+| `AUTH_URL` | Yes | Public app URL for this environment |
+| `ADMIN_EMAIL` | Yes (first run) | Admin email for `/setup` and `db:seed` |
+| `ADMIN_PASSWORD` | Optional | Password sign-in for that admin |
+| `DEV_ADMIN_PASSWORD` | Optional | Alias of `ADMIN_PASSWORD` for local/dev |
+| `RESEND_API_KEY` / `EMAIL_FROM` | Optional locally | Magic-link delivery |
 
 ### 3. Database
 
 ```bash
 npm run db:generate   # Prisma client (no live DB required)
 npm run db:push       # Push schema (needs DATABASE_URL)
-npm run db:seed       # Upsert ADMIN_EMAIL as admin
+npm run db:seed       # Additive upsert of ADMIN_EMAIL as admin (never truncates)
 ```
 
 ### 4. Dev server
@@ -54,10 +51,7 @@ npm run db:seed       # Upsert ADMIN_EMAIL as admin
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Sign in with:
-
-- **Magic link** — invited email only; check the terminal for the URL if `RESEND_API_KEY` is unset
-- **Password** — if you set `DEV_ADMIN_PASSWORD` before seeding
+Open [http://localhost:3000](http://localhost:3000). If the users table is empty, you are redirected to `/setup`. Otherwise use magic link or password.
 
 ## Roles
 
@@ -67,25 +61,44 @@ Open [http://localhost:3000](http://localhost:3000). Sign in with:
 | Editor | Create/edit/delete experiments, fields, flights, data collection |
 | Viewer | Read-only on all shared records |
 
-Role helpers: `requireAdmin`, `requireEditor`, `canView` in `src/lib/roles.ts`.
-
 ## What’s included
 
 - Sign-in + session protection for `/app/*`
-- Authenticated shell: Dashboard, Experiments, Fields, Flights, Data Collection, People (admin)
-- Full CRUD for the four record types (viewer read-only; editor+ write)
-- Flights and data collection link to experiment and/or field
-- Dashboard: near-term flights + open data-collection tasks
-- Admin People API + UI: list, invite, set role, revoke
-- Prisma schema for users + the four record types
+- First-run `/setup` **only when `User` count is 0** (expired sessions never trigger create-admin)
+- `/api/system-status` — redacted DB host + user/admin counts (no secrets)
+- Full CRUD for the four record types; dashboard for near-term flights + open tasks
+- Admin People API + UI
+- Vercel `buildCommand` is `prisma generate && next build` (no `db push` / seed / reset)
 
-## Deploy (later — separate task)
+## If the admin “disappears”
 
-1. Create Neon + Resend accounts; set env vars on Vercel
-2. New Vercel project → Root Directory `lab-operations`
-3. Run migrations/`db push` against Neon
-4. Seed admin; smoke-test invite flows
-5. Add a Hugo site link to the app URL (separate change)
+This app does **not** delete users on a timer and does **not** reset the DB on deploy. When access is lost for a few days, check:
+
+1. Open **`/api/system-status` on the Production URL** (not a Preview URL).
+2. Note `database.host` / `database.database` and `users.total` / `users.activeAdmins`.
+3. In **Vercel → Project → Settings → Environment Variables**, confirm **Production** `DATABASE_URL` host matches that status payload (Preview often points at a different Neon branch/DB).
+4. In the **DB host dashboard** (Neon/etc.), open that same host/project/branch and verify the `User` rows are still there.
+5. Confirm **Production** `AUTH_SECRET` is set and unchanged (rotating it only signs people out; it does not delete users).
+6. If `users.total` is `0` on Production, the admin was created against a **different** database — run `/setup` or `db:seed` against the Production `DATABASE_URL` once.
+7. If `users.total > 0` but you cannot sign in, use magic link / password — do **not** use `/setup` (it redirects away when users exist).
+
+### Dashboard checklist for Ace
+
+| Where | What to verify |
+|-------|----------------|
+| Vercel → Deployments | You are looking at **Production**, not Preview |
+| Vercel → Settings → Env | `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL`, `ADMIN_EMAIL` scoped to **Production** |
+| Vercel → Settings → Env | Preview `DATABASE_URL` (if any) is not the one you seeded by mistake |
+| Neon (or other PG) | Project/branch hostname equals `database.host` from `/api/system-status` |
+| Neon | `User` table row for your email still exists |
+| Vercel build settings | Build is `prisma generate && next build` (see `vercel.json`); no `db push --force-reset` / `migrate reset` |
+
+## Deploy
+
+1. Set env vars on Vercel **Production** (and Preview separately if used).
+2. Root Directory `lab-operations`.
+3. Deploy; open `/api/system-status`; if `users.empty`, open `/setup` once.
+4. Smoke-test invite flows; add Hugo link when ready.
 
 ## Scripts
 
@@ -95,5 +108,5 @@ Role helpers: `requireAdmin`, `requireEditor`, `canView` in `src/lib/roles.ts`.
 | `npm run build` | Production build |
 | `npm run db:generate` | `prisma generate` |
 | `npm run db:push` | Push schema to Postgres |
-| `npm run db:seed` | Seed admin from `ADMIN_EMAIL` |
+| `npm run db:seed` | Additive admin upsert from `ADMIN_EMAIL` |
 | `npm run db:studio` | Prisma Studio |

@@ -1,36 +1,23 @@
-import { PrismaClient, Role } from "@prisma/client";
-import { hash } from "bcryptjs";
+import { ensureAdminFromEnv } from "../src/lib/ensure-admin";
+import { prisma } from "../src/lib/prisma";
 
-const prisma = new PrismaClient();
-
+/**
+ * Additive seed only. Never truncates tables or deletes non-admin users.
+ * Safe to re-run: upserts ADMIN_EMAIL as an active admin.
+ */
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (!adminEmail) {
+  const result = await ensureAdminFromEnv();
+  if (!result) {
     console.log("Skipping seed: set ADMIN_EMAIL to create the first admin.");
     return;
   }
 
-  const password = process.env.DEV_ADMIN_PASSWORD?.trim();
-  const passwordHash = password ? await hash(password, 10) : undefined;
-
-  const admin = await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: {
-      role: Role.ADMIN,
-      revokedAt: null,
-      ...(passwordHash ? { passwordHash } : {}),
-    },
-    create: {
-      email: adminEmail,
-      name: "Admin",
-      role: Role.ADMIN,
-      ...(passwordHash ? { passwordHash } : {}),
-    },
-  });
-
-  console.log(`Seeded admin: ${admin.email} (${admin.role})`);
-  if (passwordHash) {
-    console.log("Dev credentials password set from DEV_ADMIN_PASSWORD.");
+  const total = await prisma.user.count();
+  console.log(
+    `Admin ${result.email}: created=${result.created} updated=${result.updated}. Total users in this DB: ${total}.`,
+  );
+  if (process.env.ADMIN_PASSWORD || process.env.DEV_ADMIN_PASSWORD) {
+    console.log("Password hash set from ADMIN_PASSWORD / DEV_ADMIN_PASSWORD.");
   }
 }
 
