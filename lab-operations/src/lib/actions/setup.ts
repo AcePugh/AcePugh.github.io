@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { actionError, type ActionResult } from "@/lib/action-result";
+import { inspectDatabaseUrl } from "@/lib/db-info";
 import { countUsers, ensureAdminFromEnv } from "@/lib/ensure-admin";
 
 /**
@@ -13,6 +14,16 @@ export async function bootstrapAdmin(
 ): Promise<ActionResult> {
   void _args;
   try {
+    const db = inspectDatabaseUrl(process.env.DATABASE_URL);
+    if (db.ephemeralRisk) {
+      return {
+        ok: false,
+        error:
+          db.warnings[0] ||
+          "DATABASE_URL looks ephemeral. Point it at persistent Postgres on Render before creating an admin.",
+      };
+    }
+
     const existing = await countUsers();
     if (existing > 0) {
       return {

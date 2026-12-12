@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { bootstrapAdmin } from "@/lib/actions/setup";
-import { redactDatabaseUrl } from "@/lib/db-info";
+import { inspectDatabaseUrl } from "@/lib/db-info";
 import { countUsers } from "@/lib/ensure-admin";
 import { SetupForm } from "@/components/setup-form";
 import { Panel } from "@/components/ui";
@@ -23,7 +23,7 @@ export default async function SetupPage() {
     redirect("/signin");
   }
 
-  const db = redactDatabaseUrl(process.env.DATABASE_URL);
+  const db = inspectDatabaseUrl(process.env.DATABASE_URL);
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || "";
 
   return (
@@ -40,6 +40,10 @@ export default async function SetupPage() {
       <Panel className="space-y-4 p-6">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between gap-4">
+            <dt className="text-[var(--muted)]">Database kind</dt>
+            <dd className="text-right font-mono text-xs">{db.kind}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
             <dt className="text-[var(--muted)]">Database host</dt>
             <dd className="text-right font-mono text-xs">{db.host ?? "not set"}</dd>
           </div>
@@ -51,15 +55,31 @@ export default async function SetupPage() {
           </div>
         </dl>
 
+        {db.ephemeralRisk ? (
+          <p className="text-sm text-red-700" role="alert">
+            {db.warnings[0] ||
+              "This DATABASE_URL looks ephemeral (file/SQLite/localhost). On Render, point DATABASE_URL at a persistent Postgres before creating an admin."}
+          </p>
+        ) : null}
+
         {dbError ? (
           <p className="text-sm text-red-700" role="alert">
-            Cannot reach the database: {dbError}. Fix DATABASE_URL in Vercel
-            Production, then reload.
+            Cannot reach the database: {dbError}. Fix DATABASE_URL on the Render
+            web service, then reload.
           </p>
         ) : !adminEmail ? (
           <p className="text-sm text-red-700" role="alert">
             Set <code>ADMIN_EMAIL</code> in the environment for this deployment,
             redeploy, then return here.
+          </p>
+        ) : db.ephemeralRisk ? (
+          <p className="text-sm text-[var(--muted)]">
+            Create-admin is blocked until DATABASE_URL points at persistent
+            Postgres. See{" "}
+            <a href="/api/system-status" className="underline">
+              system status
+            </a>
+            .
           </p>
         ) : (
           <SetupForm action={bootstrapAdmin} adminEmail={adminEmail} />
