@@ -14,4 +14,4 @@ aliases:
 
 Code and datasets from my research on GitHub.
 
-{{< repos />}}
+{{< repos >}}
