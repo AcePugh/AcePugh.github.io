@@ -1,0 +1,11 @@
+<ul class="repo-list">
+  {{ range site.Data.repos }}
+  <li>
+    <a href="{{ .url }}" target="_blank" rel="noopener">
+      <span class="repo-mark">{{ partial "github-mark.html" . }}</span>
+      {{ .title }}
+    </a>
+    <p>{{ .summary }}</p>
+  </li>
+  {{ end }}
+</ul>

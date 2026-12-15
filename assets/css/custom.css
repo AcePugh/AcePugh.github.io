@@ -814,7 +814,7 @@ a.no-underline.bg-primary-100:hover {
 
 .ops-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   max-width: 1040px;
   margin: 0 auto 2rem;
@@ -863,6 +863,64 @@ a.no-underline.bg-primary-100:hover {
   margin: 0;
   color: #c5d2ce;
   font-size: 0.98rem;
+}
+
+.ops-mark,
+.repo-mark {
+  display: inline-flex;
+  width: 0.95em;
+  height: 0.95em;
+  margin-left: 0.28em;
+  color: rgb(var(--acc-rgb));
+  vertical-align: -0.12em;
+}
+
+.ops-mark svg,
+.repo-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+.repo-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 42rem;
+}
+
+.repo-list li {
+  padding: 1rem 0;
+  border-top: 1px solid rgb(var(--acc-rgb) / 0.22);
+}
+
+.repo-list li:last-child {
+  border-bottom: 1px solid rgb(var(--acc-rgb) / 0.22);
+}
+
+.repo-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #f4fbf8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repo-list a:hover {
+  color: rgb(var(--acc-rgb));
+}
+
+.repo-list .repo-mark {
+  margin-left: 0;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.repo-list p {
+  margin: 0.35rem 0 0;
+  color: #c5d2ce;
 }
 
 @media (max-width: 720px) {

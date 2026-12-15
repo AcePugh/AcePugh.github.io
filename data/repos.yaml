@@ -1,0 +1,11 @@
+- title: Sorghum Yield Prediction
+  url: https://github.com/AcePugh/Sorghum_Yield_Prediction_2025
+  summary: Python scripts, model weights, and data to test machine learning models for sorghum yield prediction.
+
+- title: Stay-green Stability Analysis
+  url: https://github.com/AcePugh/sorghum-uav-staygreen-phenomics
+  summary: R and Python scripts and processed data workflow for UAV-based stay-green phenomics and stability analysis in sorghum.
+
+- title: Stay-green Prediction
+  url: https://github.com/AcePugh/staygreen-prediction
+  summary: Drought stress prediction in sorghum using RGB and canopy height data. Performance is similar to scores assigned by a human.
