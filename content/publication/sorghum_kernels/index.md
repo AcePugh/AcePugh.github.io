@@ -16,7 +16,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2019-11-05'
-doi: 'https://doi.org/10.1080/15427528.2018.1536006'
+doi: '10.1080/15427528.2018.1536006'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

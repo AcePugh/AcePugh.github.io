@@ -15,7 +15,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2019-06-17'
-doi: 'https://doi.org/10.1080/15427528.2019.1627686'
+doi: '10.1080/15427528.2019.1627686'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'
@@ -53,6 +53,7 @@ url_pdf: ''
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
+  alt_text: 'Featured image for A statistical evaluation of replicated block designs and spatial variability in sorghum performance trials'
   caption: A peanut field in Lubbock, TX
   focal_point: 
   preview_only: false

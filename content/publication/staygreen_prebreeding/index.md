@@ -18,7 +18,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2026-12-01'
-doi: 'https://doi.org/10.1002/ppj2.70125'
+doi: '10.1002/ppj2.70125'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

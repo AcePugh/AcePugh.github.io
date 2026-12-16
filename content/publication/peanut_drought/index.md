@@ -17,7 +17,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2026-04-17'
-doi: 'https://doi.org/10.3390/plants15081243'
+doi: '10.3390/plants15081243'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

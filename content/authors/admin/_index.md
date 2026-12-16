@@ -64,7 +64,7 @@ education:
       text: Read Dissertation
       url: https://oaktrust.library.tamu.edu/handle/1969.1/174548
   - area: MS Plant Breeding
-    institution: Texas A&M university
+    institution: Texas A&M University
     date_start: '2012-08-01'
     date_end: '2015-05-20'
     summary: |

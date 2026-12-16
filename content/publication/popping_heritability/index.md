@@ -11,7 +11,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2017-01-01'
-doi: 'https://doi.org/10.2135/cropsci2016.04.0250'
+doi: '10.2135/cropsci2016.04.0250'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

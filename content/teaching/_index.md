@@ -10,6 +10,10 @@ cascade:
       show_breadcrumb: true
 
 sections:
+  - block: markdown
+    content:
+      title: ''
+      text: '# Teaching'
   - block: collection
     id: teaching
     content:

@@ -1,5 +1,5 @@
 ---
-title: Research Update
+title: 'Research Update: June 25, 2025'
 summary: A quick update on the status of our experiments post-severe weather
 date: 2025-06-25
 authors:
@@ -8,6 +8,9 @@ tags:
   - Cotton
   - Plant Breeding
   - Blog
+
+image:
+  alt_text: 'Featured image for Research Update: June 25, 2025'
 ---
 
 ## Update

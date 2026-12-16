@@ -1,5 +1,6 @@
 ---
 title: 'Experience'
+summary: 'Research, education, and skills of Ace Pugh, a research plant physiologist at USDA-ARS in Lubbock, Texas.'
 date: 2023-10-24
 type: landing
 
@@ -10,6 +11,10 @@ design:
 
 # Page sections
 sections:
+  - block: markdown
+    content:
+      title: ''
+      text: '# Experience'
   - block: resume-experience
     content:
       username: admin

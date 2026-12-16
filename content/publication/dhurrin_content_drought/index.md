@@ -16,7 +16,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2023-09-21'
-doi: 'https://doi.org/10.3390/crops3030022'
+doi: '10.3390/crops3030022'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

@@ -9,6 +9,9 @@ tags:
   - Drones
   - Machine Learning
   - Blog
+
+image:
+  alt_text: 'Featured image for Sometimes the Simplest Model Wins'
 ---
 
 What drones and machine learning taught us about estimating sorghum yield.

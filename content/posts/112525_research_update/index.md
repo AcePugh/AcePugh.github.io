@@ -1,5 +1,5 @@
 ---
-title: Research Update
+title: 'Research Update: November 25, 2025'
 summary: An update on my current research projects in remote sensing and AI for crop improvement.
 date: 2025-11-25
 authors:
@@ -29,4 +29,4 @@ Please don't hesitate to reach out. I believe the best science happens when we w
 
 ---
 
-*Interested in learning more about my research? Check out my [publications](/publication/) or feel free to [contact me](/#contact).*
+*Interested in learning more about my research? Check out my [publications](/publication/) or feel free to [contact me](mailto:npugh501@gmail.com).*

@@ -14,7 +14,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2019-01-22'
-doi: 'https://doi.org/10.1016/j.isprsjprs.2018.12.015'
+doi: '10.1016/j.isprsjprs.2018.12.015'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'

@@ -13,7 +13,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2026-06-01'
-doi: 'https://doi.org/10.1016/j.plaphe.2026.100179'
+doi: '10.1016/j.plaphe.2026.100179'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'
@@ -52,6 +52,7 @@ url_pdf: ''
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
+  alt_text: 'Featured image for Remote sensing data and machine learning models estimate sorghum grain yield in a plant breeding program'
   caption: ''
   focal_point: 
   preview_only: false

@@ -16,7 +16,7 @@ authors:
 # Author notes (optional)
 #author_notes:
 date: '2021-11-05'
-doi: 'https://doi.org/10.1007/s00425-021-03742-w'
+doi: '10.1007/s00425-021-03742-w'
 
 # Schedule page publish date (NOT publication's date).
 #publishDate: '2017-01-01T00:00:00Z'
