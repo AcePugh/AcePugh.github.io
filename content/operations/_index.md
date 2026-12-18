@@ -9,9 +9,5 @@ design:
   spacing: '5rem'
 
 sections:
-  - block: markdown
-    content:
-      title: ''
-      text: '# Operations'
   - block: ops-cards
 ---

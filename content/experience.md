@@ -11,10 +11,6 @@ design:
 
 # Page sections
 sections:
-  - block: markdown
-    content:
-      title: ''
-      text: '# Experience'
   - block: resume-experience
     content:
       username: admin
